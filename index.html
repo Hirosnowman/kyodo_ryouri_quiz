@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郷土料理クイズ - Kyodo Ryouri Quiz</title>
+    <meta name="description" content="日本の美味しそうなご当地グルメ、どこの県かわかる？">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="glass-panel">
+                <div class="logo-area">
+                    <div class="food-icon">🍱</div>
+                    <h1>ご当地ごはんクイズ</h1>
+                    <p class="subtitle">日本の味、いくつ知ってる？</p>
+                </div>
+
+                <div class="start-buttons">
+                    <button id="start-btn" class="primary-btn">
+                        <span class="btn-text">いただきます！</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                    <button id="test-mode-btn" class="secondary-link-btn">
+                        <span>図鑑モード（テスト）</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="score-pill">
+                    <span class="label">SCORE</span>
+                    <span id="score-value" class="value">0</span>
+                </div>
+                <div class="progress-pill">
+                    <span id="current-question">1</span> / <span id="total-questions">10</span>
+                </div>
+            </div>
+
+            <div class="glass-panel quiz-panel">
+                <div class="food-container">
+                    <div class="loading-spinner" id="food-loader"></div>
+                    <!-- Placeholder image will be set by JS -->
+                    <img id="food-image" src="" alt="Food" class="food-img hidden">
+                    <div id="loading-spinner" class="loading-spinner hidden"></div>
+                </div>
+
+                <div class="question-area">
+                    <div class="question-header">
+                        <h2 class="question-text">この料理はどこの都道府県？</h2>
+                        <button id="hint-btn" class="hint-btn">💡 HINT</button>
+                    </div>
+                    <h3 id="food-name" class="food-name-display">料理名</h3>
+
+                    <div class="options-grid" id="options-container">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="glass-panel result-panel">
+                <h2 class="result-title">ごちそうさま！</h2>
+
+                <div class="score-display">
+                    <span class="score-number" id="final-score">0</span>
+                    <span class="score-total">/ 10</span>
+                </div>
+
+                <p id="result-message" class="result-message">コメント</p>
+
+                <div class="action-buttons">
+                    <button id="restart-btn" class="primary-btn">
+                        <span class="btn-text">おかわり！</span>
+                    </button>
+                    <button id="back-to-menu-btn" class="secondary-link-btn">
+                        <span>メニューに戻る</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archive Screen (Test Mode) -->
+        <section id="archive-screen" class="screen hidden">
+            <div class="archive-header">
+                <h2>ご当地ごはん図鑑</h2>
+                <p class="archive-legend">
+                    <span class="legend-item"><strong>G</strong> GOOGLE検索</span>
+                    <span class="legend-item"><strong>💬</strong> 郷土料理の説明</span>
+                    <span class="legend-item">📷 写真タップ 詳細ページ（農林水産省）</span>
+                </p>
+                <button id="close-archive-btn" class="close-btn">×</button>
+            </div>
+            <div class="glass-panel archive-panel">
+                <div class="archive-categories" id="archive-tabs">
+                    <!-- Prefecture tabs injected by JS -->
+                </div>
+                <div class="archive-grid" id="archive-grid">
+                    <!-- Food items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Description Modal -->
+        <div id="desc-modal" class="modal hidden">
+            <div class="modal-content glass-panel desc-modal-content">
+                <span id="close-modal-btn" class="close-modal">&times;</span>
+                <div class="modal-layout">
+                    <div class="modal-left">
+                        <img id="modal-img" src="" alt="Food" class="modal-img">
+                    </div>
+                    <div class="modal-right">
+                        <h2 id="modal-title">料理名</h2>
+                        <div class="modal-desc-scroll">
+                            <p id="modal-desc">ここに説明が入ります。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Detail Modal -->
+        <div id="answer-modal" class="modal hidden">
+            <div class="modal-content glass-panel answer-content">
+                <div class="answer-layout">
+                    <div class="answer-left">
+                        <img id="answer-img" src="" alt="Food" class="modal-img">
+                    </div>
+                    <div class="answer-right">
+                        <h2 id="answer-title" class="answer-title">正解！</h2>
+                        <h3 id="answer-food-name" class="answer-food-name">料理名</h3>
+                        <p id="answer-prefecture" class="answer-prefecture">都道府県</p>
+                        <div class="answer-desc-scroll">
+                            <p id="answer-desc">詳細を読み込み中...</p>
+                            <p id="answer-wiki-link" class="wiki-link-note">※Wikipediaより引用</p>
+                        </div>
+                        <button id="next-question-btn" class="primary-btn next-btn">
+                            <span class="btn-text">次の問題へ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>出典: <a href="https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/index.html" target="_blank"
+                rel="noopener noreferrer">農林水産省「うちの郷土料理」</a></p>
+    </footer>
+
+    <script src="food_data.js?v=3" charset="UTF-8"></script>
+    <script src="script.js?v=3" charset="UTF-8"></script>
+</body>
+
+</html>
